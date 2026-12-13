@@ -541,10 +541,10 @@ export default function HomeScreen({ onboarding, onUpdateOnboarding, historyOnly
       }, 3500)
     }
 
-    // Periodic poll every 25 seconds to catch newly dispatched notifications
+    // Periodic poll every 2 minutes to catch newly dispatched notifications
     const pollInterval = setInterval(() => {
       if(!document.hidden)loadNotifications()
-    }, 25000)
+    }, 120000)
 
     const onFocus = () => loadNotifications()
     window.addEventListener('focus', onFocus)

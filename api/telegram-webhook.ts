@@ -823,21 +823,21 @@ async function parseTextWithAi(text: string) {
   const envKey = process.env.GEMINI_API_KEY;
   const keysToTry = candidateKeys.length > 0
     ? candidateKeys
-    : (envKey ? [{ id: 'env_gemini', api_key: envKey, name: 'ENV Key', model: 'gemini-2.5-flash' }] : []);
+    : (envKey ? [{ id: 'env_gemini', api_key: envKey, name: 'ENV Key', model: 'gemini-3.8-flash' }] : []);
 
   if (keysToTry.length === 0) throw new Error('AI_NOT_CONFIGURED');
 
   const prompt = buildUzbekFinancialAiPrompt(text, undefined, await loadAiParserGuidance());
   const aiDeadline=Date.now()+25000;
-  const activeModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+  const activeModels = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-2.5-flash-lite'];
 
   for (const keyObj of keysToTry) {
     const rawApiKey = (keyObj.api_key || '').trim();
     if (!rawApiKey) continue;
 
-    let primary = String(keyObj.model || '').trim() || 'gemini-2.5-flash';
-    if (primary === 'gemini-flash-latest' || /^gemini-3\./i.test(primary)) {
-      primary = 'gemini-2.5-flash';
+    let primary = String(keyObj.model || '').trim() || 'gemini-3.8-flash';
+    if (primary === 'gemini-flash-latest' || primary === 'gemini-2.5-flash' || /^gemini-(1\.5|2\.0)/i.test(primary)) {
+      primary = 'gemini-3.8-flash';
     }
     const modelsToTry = [...new Set([primary, ...activeModels])];
 
@@ -851,7 +851,7 @@ async function parseTextWithAi(text: string) {
           contents: prompt,
           config: {
             responseMimeType: "application/json",
-            maxOutputTokens: 200,
+            maxOutputTokens: 2048,
             temperature: 0.1
           }
         },aiDeadline,10000);

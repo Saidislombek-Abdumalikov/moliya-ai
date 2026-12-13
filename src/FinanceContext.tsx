@@ -780,7 +780,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
         void refresh();
       }
-    }, onboarding?.completed ? 30000 : 10000);
+    }, onboarding?.completed ? 120000 : 10000);
 
     // 4. Realtime channel listener for instant multi-device syncing
     return () => {
